@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | iOSマッチングアプリ新規開発</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A4A;
+    --navy-deep:#121D33;
+    --coral:#FF6B6B;
+    --gold:#F4C95D;
+    --cream:#FAF7F2;
+    --gray:#5A6478;
+    --rose:#D94F70;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    color:var(--navy);
+    background:var(--cream);
+    line-height:1.85;
+    font-weight:400;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Zen Kaku Gothic New','Fraunces',serif;
+    font-weight:700;
+    line-height:1.4;
+  }
+  .en-serif{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+  }
+  a{color:inherit;text-decoration:none;}
+  .container{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:radial-gradient(ellipse at 30% 20%, #23335a 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    color:var(--cream);
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    padding:120px 0 80px;
+  }
+  .hero .circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(0px);
+  }
+  .circle-a{
+    width:420px;height:420px;
+    background:radial-gradient(circle at 35% 35%, var(--coral), #b83f4e 75%);
+    top:-60px; left:-120px;
+    opacity:0.85;
+    mix-blend-mode:screen;
+  }
+  .circle-b{
+    width:460px;height:460px;
+    background:radial-gradient(circle at 60% 60%, var(--gold), #c99a2f 80%);
+    bottom:-140px; right:-100px;
+    opacity:0.9;
+    mix-blend-mode:screen;
+  }
+  .circle-overlap{
+    position:absolute;
+    width:180px;height:180px;
+    border-radius:50%;
+    background:radial-gradient(circle, #fff6d9 0%, var(--gold) 55%, transparent 80%);
+    top:40%; left:48%;
+    filter:blur(2px);
+    opacity:0.7;
+    animation:pulse 5s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);opacity:0.6;}
+    50%{transform:scale(1.15);opacity:0.9;}
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:720px;
+    margin:0 auto;
+    padding:0 24px;
+    text-align:left;
+  }
+  .hero-tag{
+    display:inline-block;
+    font-size:0.78rem;
+    letter-spacing:0.22em;
+    border:1px solid rgba(250,247,242,0.5);
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:28px;
+    font-family:'Zen Kaku Gothic New',sans-serif;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 5vw, 3.4rem);
+    letter-spacing:0.03em;
+    margin-bottom:22px;
+  }
+  .hero h1 span{
+    display:block;
+    color:var(--gold);
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:0.6em;
+    margin-top:10px;
+    letter-spacing:0.06em;
+  }
+  .hero p.lead{
+    font-size:1.02rem;
+    color:#d9ddea;
+    max-width:560px;
+    margin-bottom:34px;
+    font-weight:300;
+  }
+  .hero .from{
+    font-size:0.92rem;
+    color:#aeb6cc;
+  }
+  .hero .from strong{color:var(--cream);font-weight:700;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{
+    padding:100px 0;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    color:var(--rose);
+    font-size:0.95rem;
+    letter-spacing:0.08em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .section-title{
+    font-size:clamp(1.5rem, 3.4vw, 2.1rem);
+    margin-bottom:28px;
+    color:var(--navy);
+  }
+
+  /* ---------- UNDERSTANDING ---------- */
+  .understand{
+    background:
+      linear-gradient(180deg, var(--cream) 0%, #fff 100%);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .understand-visual{
+    position:relative;
+    height:300px;
+  }
+  .u-circle{
+    position:absolute;
+    border-radius:50%;
+    border:2px solid var(--navy);
+  }
+  .u-circle.one{
+    width:220px;height:220px;
+    top:30px;left:0;
+    background:rgba(255,107,107,0.08);
+  }
+  .u-circle.two{
+    width:220px;height:220px;
+    top:30px;left:140px;
+    background:rgba(244,201,93,0.25);
+    border-color:var(--rose);
+  }
+  .u-label{
+    position:absolute;
+    font-size:0.8rem;
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    color:var(--navy);
+    letter-spacing:0.05em;
+  }
+  .u-label.l1{top:140px;left:30px;}
+  .u-label.l2{top:140px;left:250px;}
+  .u-label.l3{top:125px;left:190px;color:var(--rose);font-weight:700;}
+
+  .understand-text p{
+    margin-bottom:18px;
+    color:var(--gray);
+  }
+  .understand-text .quote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.25rem;
+    color:var(--navy);
+    border-left:3px solid var(--gold);
+    padding-left:20px;
+    margin:24px 0;
+  }
+  .spec-list{
+    list-style:none;
+    margin-top:20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .spec-list li{
+    background:var(--navy);
+    color:var(--cream);
+    font-size:0.82rem;
+    padding:7px 16px;
+    border-radius:999px;
+    letter-spacing:0.03em;
+  }
+
+  /* ---------- VALUE CARDS ---------- */
+  .value{
+    background:var(--navy-deep);
+    color:var(--cream);
+  }
+  .value .eyebrow{color:var(--gold);}
+  .value .section-title{color:var(--cream);}
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+    margin-top:40px;
+  }
+  .value-card{
+    background:linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    padding:32px 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .value-card::before{
+    content:"";
+    position:absolute;
+    width:120px;height:120px;
+    background:radial-gradient(circle, var(--coral), transparent 70%);
+    opacity:0.25;
+    top:-50px;right:-50px;
+    border-radius:50%;
+  }
+  .value-card .num{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    color:var(--gold);
+    font-size:1.6rem;
+    margin-bottom:14px;
+    display:block;
+  }
+  .value-card h3{
+    font-size:1.1rem;
+    margin-bottom:12px;
+    color:var(--cream);
+  }
+  .value-card p{
+    font-size:0.92rem;
+    color:#c6cadb;
+    font-weight:300;
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process{
+    background:var(--cream);
+  }
+  .timeline{
+    margin-top:50px;
+    position:relative;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:28px;
+    top:10px;
+    bottom:10px;
+    width:2px;
+    background:repeating-linear-gradient(to bottom, var(--rose) 0 6px, transparent 6px 12px);
+  }
+  .t-item{
+    position:relative;
+    padding-left:76px;
+    margin-bottom:46px;
+  }
+  .t-item:last-child{margin-bottom:0;}
+  .t-dot{
+    position:absolute;
+    left:12px;
+    top:2px;
+    width:34px;height:34px;
+    border-radius:50%;
+    background:var(--navy);
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:0.95rem;
+  }
+  .t-item h3{
+    font-size:1.08rem;
+    margin-bottom:8px;
+    color:var(--navy);
+  }
+  .t-item p{
+    color:var(--gray);
+    font-size:0.93rem;
+    max-width:560px;
+  }
+  .t-item .tag{
+    display:inline-block;
+    margin-top:8px;
+    font-size:0.75rem;
+    color:var(--rose);
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background:linear-gradient(135deg, var(--navy) 0%, #2a1f3d 55%, var(--rose) 130%);
+    color:var(--cream);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .closing::before{
+    content:"";
+    position:absolute;
+    width:300px;height:300px;
+    border-radius:50%;
+    background:radial-gradient(circle, var(--gold), transparent 70%);
+    opacity:0.35;
+    top:-100px;left:50%;
+    transform:translateX(-60%);
+  }
+  .closing-inner{
+    position:relative;
+    z-index:2;
+    max-width:640px;
+    margin:0 auto;
+  }
+  .closing .eyebrow{color:var(--gold);}
+  .closing h2{
+    font-size:clamp(1.6rem,3.6vw,2.3rem);
+    margin-bottom:20px;
+    color:var(--cream);
+  }
+  .closing p{
+    color:#e6e4f0;
+    margin-bottom:36px;
+    font-weight:300;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--gold);
+    color:var(--navy-deep);
+    font-weight:700;
+    padding:16px 44px;
+    border-radius:999px;
+    font-size:1rem;
+    letter-spacing:0.04em;
+    box-shadow:0 10px 30px rgba(244,201,93,0.35);
+    transition:transform 0.25s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .closing .sub{
+    margin-top:28px;
+    font-size:0.82rem;
+    color:#c3c2d8;
+  }
+
+  footer{
+    background:var(--navy-deep);
+    color:#8f96ad;
+    text-align:center;
+    padding:30px 0;
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:768px){
+    .understand-grid{grid-template-columns:1fr;}
+    .understand-visual{height:220px;margin-bottom:20px;}
+    .value-grid{grid-template-columns:1fr;}
+    .hero{padding:100px 0 60px;}
+    .circle-a{width:260px;height:260px;}
+    .circle-b{width:300px;height:300px;}
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="circle-a circle"></div>
+  <div class="circle-b circle"></div>
+  <div class="circle-overlap"></div>
+  <div class="hero-inner">
+    <span class="hero-tag">KAIROS PROPOSAL</span>
+    <h1>二つの人生が、<br>静かに重なる瞬間を設計する。
+      <span>— iOS Matching App Development —</span>
+    </h1>
+    <p class="lead">
+      マッチングアプリとは、単なる「機能の集合」ではなく、人と人が出会う一瞬をどうデザインするかという問いです。
+      Kairosは、その問いに正面から向き合い、小さく確実に、しかし本質を外さない開発をご提案します。
+    </p>
+    <p class="from">本提案は <strong>Kairos（Web制作・システム開発チーム）</strong> より、本案件にご応募の意思を込めてお送りするものです。</p>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="container">
+    <div class="understand-grid">
+      <div class="understand-visual">
+        <div class="u-circle one"></div>
+        <div class="u-circle two"></div>
+        <div class="u-label l1">ユーザーA<br>欲しい機能</div>
+        <div class="u-label l2">ユーザーB<br>限られた予算</div>
+        <div class="u-label l3">最適解</div>
+      </div>
+      <div class="understand-text">
+        <span class="eyebrow">Understanding the Project</span>
+        <h2 class="section-title">「作りたいもの」と「今の予算」、<br>両方を尊重したい。</h2>
+        <p>
+          会員登録、プロフィール登録、マッチング機能、メッセージ機能——。マッチングアプリとして必要な要素は明確に定まっている一方、
+          使用言語・フレームワーク・デザイン・仕様書はこれから、というフェーズであると理解しています。
+        </p>
+        <p class="quote">
+          「まず動くものを、無理のない予算で。」<br>それが今回のプロジェクトの本質だと、私たちは読み取りました。
+        </p>
+        <p>
+          だからこそKairosは、いきなり全機能を作り込むのではなく、要件定義から一緒に優先順位を整理し、
+          ご予算（5万円〜10万円）の中で意味のある「第一歩」を形にすることを提案します。
+        </p>
+        <ul class="spec-list">
+          <li>対応OS：iOS</li>
+          <li>会員登録 / プロフィール</li>
+          <li>マッチング機能</li>
+          <li>メッセージ機能</li>
+          <li>仕様・デザイン：相談OK</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="container">
+    <span class="eyebrow">What Kairos Offers</span>
+    <h2 class="section-title">Kairosが提供できる価値</h2>
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="num">01</span>
+        <h3>要件定義からの伴走</h3>
+        <p>仕様書・デザインが未確定でも問題ありません。ヒアリングを通じて「何を・どこまで・どの順で作るか」を一緒に言語化し、認識のズレがない状態からスタートします。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">02</span>
+        <h3>予算に合わせたスコープ設計</h3>
+        <p>5万円〜10万円という規模を前提に、MVP（最小限で機能するプロダクト）として会員登録〜シンプルなマッチング・メッセージ機能に絞った実装プランをご提案します。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">03</span>
+        <h3>技術選定の柔軟性</h3>
+        <p>言語・フレームワークは未指定とのことですので、保守性・開発速度・将来的な拡張性を踏まえ、Swift(SwiftUI) ＋ 軽量バックエンド構成など、最適な技術をこちらから提案します。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">04</span>
+        <h3>サーバー・ドメインの相談対応</h3>
+        <p>インフラ未準備でも大丈夫です。Firebaseなど低コストで始められる構成を含め、運用コストとのバランスを見ながら一緒に決めていきます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+    <span class="eyebrow">How We Work</span>
+    <h2 class="section-title">進め方・スケジュールイメージ</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-dot">1</div>
+        <h3>ヒアリング・要件整理</h3>
+        <p>欲しい機能の優先順位、デザインの方向性、インフラの希望などをすり合わせ、実現可能な範囲を明確にします。</p>
+        <span class="tag">目安：3〜5日</span>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">2</div>
+        <h3>設計（画面・DB・技術選定）</h3>
+        <p>会員登録／プロフィール／マッチング／メッセージ、それぞれの画面遷移とデータ構造を設計し、使用技術を確定します。</p>
+        <span class="tag">目安：5〜7日</span>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">3</div>
+        <h3>フロントエンド・バックエンド開発</h3>
+        <p>iOSアプリ本体とサーバーサイドを並行開発。進捗はこまめに共有し、必要に応じて優先度を調整します。</p>
+        <span class="tag">目安：2〜3週間</span>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">4</div>
+        <h3>テスト・納品・すり合わせ</h3>
+        <p>動作確認・修正対応を行った上で納品。今後の機能追加や運用についてもご相談いただけます。</p>
+        <span class="tag">目安：3〜5日</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="container closing-inner">
+    <span class="eyebrow">Next Step</span>
+    <h2>まずは、小さな会話から始めませんか。</h2>
+    <p>
+      仕様もデザインも「これから」で大丈夫です。Kairosは、制約のあるプロジェクトほど、
+      何を削り何を残すかの設計力が問われると考えています。経歴・制作実績とあわせて、ご連絡をお待ちしています。
+    </p>
+    <a href="#" class="cta-btn">Kairosに相談する</a>
+    <p class="sub">プロフィール・制作実績・担当業務の詳細は個別にお送りいたします。</p>
+  </div>
+</section>
+
+<footer>
+  © Kairos — Web制作・システム開発チーム
+</footer>
+
+</body>
+</html>
